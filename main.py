@@ -105,14 +105,14 @@ def calculate_overall_plagiarism(similarity_matrix: np.ndarray, threshold: float
 # Streamlit UI
 st.set_page_config(page_title="Research Paper Plagiarism Detector", layout="wide")
 
-st.title("🔍 Research Paper Plagiarism Detection System")
+st.title("Research Paper Plagiarism Detection System")
 st.markdown("""
 This tool uses advanced **semantic embeddings** to detect plagiarism between research papers.
 It compares content based on meaning and context, not just word matching.
 """)
 
 # Sidebar for settings
-st.sidebar.header("⚙️ Detection Settings")
+st.sidebar.header("Detection Settings")
 similarity_threshold = st.sidebar.slider(
     "Similarity Threshold",
     min_value=0.5,
@@ -131,7 +131,7 @@ chunk_size = st.sidebar.slider(
 )
 
 st.sidebar.markdown("""
-### 📊 Similarity Guidelines
+### Similarity Guidelines
 - **0.90+**: Very high similarity
 - **0.80-0.89**: High similarity
 - **0.70-0.79**: Moderate similarity
@@ -143,14 +143,14 @@ st.sidebar.markdown("""
 col1, col2 = st.columns(2)
 
 with col1:
-    st.subheader("📄 Paper 1 (Source)")
+    st.subheader("Paper 1 (Source)")
     file1 = st.file_uploader("Upload first research paper (PDF or TXT)", type=['pdf', 'txt'], key="file1")
 
 with col2:
-    st.subheader("📄 Paper 2 (Compare)")
+    st.subheader("Paper 2 (Compare)")
     file2 = st.file_uploader("Upload second research paper (PDF or TXT)", type=['pdf', 'txt'], key="file2")
 
-if st.button("🔍 Detect Plagiarism", type="primary", use_container_width=True):
+if st.button("Detect Plagiarism", type="primary", use_container_width=True):
     if file1 is None or file2 is None:
         st.error("Please upload both research papers!")
     else:
@@ -194,11 +194,11 @@ if st.button("🔍 Detect Plagiarism", type="primary", use_container_width=True)
                 stats = calculate_overall_plagiarism(similarity_matrix, similarity_threshold)
                 
                 # Display results
-                st.success("✅ Analysis Complete!")
+                st.success("Analysis Complete!")
                 
                 # Overall statistics
                 st.markdown("---")
-                st.header("📊 Overall Plagiarism Analysis")
+                st.header("Overall Plagiarism Analysis")
                 
                 metric_cols = st.columns(4)
                 with metric_cols[0]:
@@ -225,13 +225,13 @@ if st.button("🔍 Detect Plagiarism", type="primary", use_container_width=True)
                 
                 # Severity assessment
                 if stats['plagiarism_percentage'] > 30:
-                    st.error("🚨 **HIGH PLAGIARISM DETECTED** - Significant portions match!")
+                    st.error("**HIGH PLAGIARISM DETECTED** - Significant portions match!")
                 elif stats['plagiarism_percentage'] > 15:
-                    st.warning("⚠️ **MODERATE PLAGIARISM** - Some suspicious similarities found.")
+                    st.warning("**MODERATE PLAGIARISM** - Some suspicious similarities found.")
                 elif stats['plagiarism_percentage'] > 5:
-                    st.info("ℹ️ **LOW PLAGIARISM** - Minor similarities detected.")
+                    st.info("**LOW PLAGIARISM** - Minor similarities detected.")
                 else:
-                    st.success("✅ **MINIMAL PLAGIARISM** - Papers appear original.")
+                    st.success("**MINIMAL PLAGIARISM** - Papers appear original.")
                 
                 # Similar segments
                 similar_segments = find_similar_segments(
@@ -240,7 +240,7 @@ if st.button("🔍 Detect Plagiarism", type="primary", use_container_width=True)
                 
                 if similar_segments:
                     st.markdown("---")
-                    st.header(f"🔎 Similar Segments Found ({len(similar_segments)})")
+                    st.header(f"Similar Segments Found ({len(similar_segments)})")
                     
                     # Sort by similarity
                     similar_segments.sort(key=lambda x: x[2], reverse=True)
@@ -273,7 +273,7 @@ if st.button("🔍 Detect Plagiarism", type="primary", use_container_width=True)
                     csv = df_report.to_csv(index=False)
                     
                     st.download_button(
-                        "📥 Download Full Report (CSV)",
+                        "Download Full Report (CSV)",
                         csv,
                         "plagiarism_report.csv",
                         "text/csv",
